@@ -15,8 +15,10 @@ import numpy as np
 
 if __package__:
     from . import study
+    from .chung import sua_console
 else:
     import study
+    from chung import sua_console
 
 
 def _measure(one, two):
@@ -119,6 +121,7 @@ def analyze(path, *, tail=1.2, window=1.4):
 
 
 def main():
+    sua_console()
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("files", nargs="+", type=Path)
     p.add_argument("--out", type=Path, help="New .json file with time series and reading-area breakdown")

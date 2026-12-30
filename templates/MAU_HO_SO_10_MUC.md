@@ -3,7 +3,9 @@
 - **Tên sản phẩm:** {{TEN_SP}}
 - **ASIN:** `{{ASIN}}` · **Link Amazon gốc:** https://www.amazon.com/dp/{{ASIN}}
 - **Ngày đọc & xác minh trang Amazon:** {{NGAY}}
-- **Link Affiliate:** `[Người dùng cung cấp — AI không tự ghép, không đoán tag]`
+- **Link Affiliate:** lưu trong `trang_thai.json` bằng lệnh `cap-nhat-sp --link-aff` (người dùng cung cấp — AI không tự ghép, không đoán tag)
+
+> Điền hết mọi ô `<...>` ở Mục 1–9 rồi mới trình duyệt Cổng 1A; mục không áp dụng thì ghi "Không có". Mục 10 điền sau video mồi.
 
 ---
 

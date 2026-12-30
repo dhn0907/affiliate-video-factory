@@ -12,8 +12,8 @@ Repo này **KHÔNG ép khuôn kịch bản hay công thức Hook cố định**.
 - Tự do học cấu trúc từ bất kỳ video mẫu nào người dùng gửi (học nhịp cắt & góc máy, **không sao chép nguyên xi nhân vật/lời thoại/hình ảnh** của video khác).
 
 ## Chỉ giữ đúng 3 nguyên tắc nền (không ảnh hưởng tự do sáng tạo)
-1. **Hợp logic đời thực & rõ vai trò sản phẩm:** Mọi hành động đều có nguyên nhân → kết quả hợp lý ngoài đời; sản phẩm giải quyết đúng công năng thật đã ghi trong `ho_so_<PRD>.md`.
+1. **Hợp logic đời thực & rõ vai trò sản phẩm:** Mọi hành động đều có nguyên nhân → kết quả hợp lý ngoài đời; sản phẩm giải quyết đúng công năng thật đã ghi trong `ho_so_<MA_SP>.md`.
 2. **Hiểu được bằng hình ảnh:** Khán giả tắt tiếng vẫn hiểu chuyện gì đang xảy ra trên màn hình, không cần giải thích dài dòng.
-3. **Tuân thủ trung thực (Amazon Associates & FTC):** Không nêu giá/khuyến mãi trong video, không dựng lời chứng thực giả, không cam kết y tế/chữa bệnh.
+3. **Tuân thủ trung thực (Amazon Associates & FTC):** Không nêu giá/khuyến mãi trong video, caption hay comment, không dựng lời chứng thực giả, không cam kết y tế/chữa bệnh.
 
 *(Nếu người dùng chưa biết bắt đầu từ đâu, AI có thể đề xuất nhanh 2–3 hướng ý tưởng khác nhau trong 1–2 dòng mỗi hướng để người dùng tự chọn hoặc tự sửa theo ý thích!)*
