@@ -1,0 +1,9 @@
+# Private user data, affiliate links, media & temp QA outputs (NEVER commit to public Git)
+du-lieu/san-pham/*
+!du-lieu/san-pham/.gitkeep
+du-lieu/00_DROP_HERE/*
+!du-lieu/00_DROP_HERE/.gitkeep
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
