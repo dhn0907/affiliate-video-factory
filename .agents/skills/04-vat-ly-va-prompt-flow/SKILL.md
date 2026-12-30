@@ -57,7 +57,7 @@ description: Bộ rào chắn thép về Vật lý Sản phẩm, Vật lý Tình
    Máy chỉ nhận đúng mã video mồi đã mở và file video đọc được. Video mồi trở thành **lô 0** (`01_moi_pilot/lo.csv`).
 
 ### Pha B — Bung 1 Lô `N` Video (`Batch lo.csv`)
-1. Chạy `python src/viec.py mo-lo <MA_SP> --so-luong 10` (máy tạo sẵn `lo.csv` 5 cột, đã điền mã video nối tiếp, + `PHIEU_QC_PHIEN_MOI.md`). Không sửa, đổi chỗ hay xoá mã trong cột `ma_video`. Chỉ thêm `--bo-qua-pilot` khi **người dùng chủ động yêu cầu** bỏ qua video mồi.
+1. Chạy `python src/viec.py mo-lo <MA_SP> --so-luong 10` (máy tạo sẵn `lo.csv` 5 cột, đã điền mã video nối tiếp, + `PHIEU_QC_PHIEN_MOI.md`). Không sửa, đổi chỗ hay xoá mã trong cột `ma_video`; video hỏng thì đánh dấu loại (Skill 05), không xoá dòng. Chỉ thêm `--bo-qua-pilot` khi **người dùng chủ động yêu cầu** bỏ qua video mồi.
 2. Kế thừa **100% các khóa sản phẩm & vật lý đã thắng từ clip Pilot**, thỏa sức sáng tạo `N` ý tưởng/bối cảnh khác nhau vào `lo.csv` *(Caption/Comment có thể để trống lúc này và viết sau khi chốt video, theo luật ở Skill 05)*.
 3. Chạy máy kiểm **100% dòng**, chống trùng mã, prompt và caption trong lô lẫn với các lô trước:
    ```bash

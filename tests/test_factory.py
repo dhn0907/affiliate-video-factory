@@ -458,6 +458,87 @@ class Lo(RepoTam):
         self.kiem(lenh="chot-giao")
         self.assertTrue(self.giao(1)["san_sang_dang"])
 
+    def loai(self, ma, *args, kq=0):
+        return self.chay("loai", "P001", ma, *(args or ["--ly-do", "Hộp méo"]), ma=kq)
+
+    def bo_chu(self, *mas, **them):
+        """Lo day du, tru cac ma nay de trong caption/comment."""
+        self.ghi_lo(1, lambda rows: [{**r, "caption": "", "comment_link": "", **them} if r["ma_video"] in mas else r
+                                     for r in rows])
+
+    def test_loai_video_hong(self):
+        self.bo_chu("P001-V0002")
+        self.assertIn("CON-THIEU", self.kiem(ma=1, lenh="chot-giao"))
+        truoc = self.lo_csv(1).read_bytes()
+        self.loai("P001-V0002")
+        self.assertEqual(self.state()["video_loai"]["P001-V0002"]["ly_do"], "Hộp méo")
+        out = self.kiem(lenh="chot-giao")
+        self.assertIn("DAT  (1): P001-V0001", out)
+        self.assertIn("LOAI (1): P001-V0002 (Hộp méo)", out)
+        g = self.giao(1)
+        self.assertEqual((g["san_sang_dang"], g["ma_dat"], g["ma_loai"], g["con_thieu"]),
+                         (True, ["P001-V0001"], [{"ma_video": "P001-V0002", "ly_do": "Hộp méo"}], []))
+        self.assertEqual(self.lo_csv(1).read_bytes(), truoc)
+        self.chay("mo-lo", "P001", "--so-luong", 1, "--bo-qua-pilot")
+        self.assertEqual(self.state()["cac_lo"]["2"], ["P001-V0003"])   # khong cap lai ma da loai
+
+    def test_loai_sai_cach(self):
+        for ma in ("P001-V0003", "P002-V0001", "abc"):
+            self.assertIn("khong thuoc lo", self.loai(ma, kq=1))
+        self.loai("P001-V0001", "--ly-do", "  ", kq=1)
+        self.loai("P001-V0001", "--bo", kq=1)
+        self.chay("loai", "P001", "P001-V0001", ma=2)
+        self.assertEqual(self.state()["video_loai"], {})
+        self.loai("P001-V0001")
+        self.assertIn("da bi loai", self.loai("P001-V0001", kq=1))
+
+    def test_loai_khong_che_loi_khac(self):
+        self.loai("P001-V0002")
+        self.bo_chu("P001-V0001", "P001-V0002")
+        self.assertIn("CON-THIEU", self.kiem(ma=1, lenh="chot-giao"))
+        self.ghi_lo(1, lambda rows: rows[:1])                 # dong da loai bien mat
+        self.assertIn("MA-THIEU", self.kiem(ma=1, lenh="chot-giao"))
+        self.ghi_lo(1, lambda rows: rows[1:])                 # dong con giu bien mat
+        self.assertIn("MA-THIEU", self.kiem(ma=1, lenh="chot-giao"))
+        self.bo_chu("P001-V0002", prompt=prompt(them="Best price. "))
+        self.assertIn("R10-PRICE", self.kiem(ma=1))           # prompt van kiem nhu cu
+
+    def test_loai_ca_lo(self):
+        self.ghi_lo(1)
+        self.loai("P001-V0001")
+        self.loai("P001-V0002")
+        self.kiem()
+        self.assertFalse(self.giao(1)["san_sang_dang"])
+        self.assertIn("LO-LOAI-HET", self.kiem(ma=1, lenh="chot-giao"))
+        self.assertFalse(self.giao(1)["san_sang_dang"])
+
+    def test_doi_dau_loai_huy_phieu_cu(self):
+        self.ghi_lo(1)
+        self.kiem(lenh="chot-giao")
+        for args in ((), ("--bo",)):
+            self.assertIn("het hieu luc", self.loai("P001-V0002", *args))
+            g = self.giao(1)
+            self.assertEqual((g["dat"], g["san_sang_dang"], g["ma_dat"]), (False, False, []))
+            self.assertIn("het_hieu_luc", g)
+            self.assertEqual(self.state()["giai_doan"], "LO_01_CAN_CHOT_LAI")
+            self.kiem(lenh="chot-giao")
+            self.assertTrue(self.giao(1)["san_sang_dang"])
+            self.assertNotIn("het_hieu_luc", self.giao(1))
+        self.assertEqual(self.giao(1)["ma_dat"], ["P001-V0001", "P001-V0002"])
+
+    def test_dong_loai_van_chong_trung(self):
+        self.ghi_lo(1)
+        self.loai("P001-V0002")
+        self.kiem(lenh="chot-giao")
+        with self.lo_csv(1).open(encoding="utf-8-sig", newline="") as f:
+            cu = list(csv.DictReader(f))[1]
+        self.ghi_lo(1, lambda rows: [{**rows[0], "caption": cu["caption"]}, rows[1]])
+        self.assertIn("TRUNG-CAPTION", self.kiem(ma=1, lenh="chot-giao"))
+        self.chay("mo-lo", "P001", "--so-luong", 1, "--bo-qua-pilot")
+        for cot, rule in (("prompt", "TRUNG-PROMPT"), ("caption", "TRUNG-CAPTION")):
+            self.ghi_lo(2, lambda rows: [{**rows[0], cot: cu[cot]}])
+            self.assertIn(rule, self.kiem(2, ma=1))
+
     def test_thieu_link_affiliate(self):
         self.chay("cap-nhat-sp", "P001", "--link-aff", "")
         self.ghi_lo(1, chu=False)

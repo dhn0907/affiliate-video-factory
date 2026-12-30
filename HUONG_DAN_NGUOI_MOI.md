@@ -44,7 +44,11 @@ Khi đã có 1 video mồi chuẩn làm gốc, bạn không cần dò lại vậ
 - **👤 Bạn làm (QC Độc Lập):** Mở **1 hội thoại AI mới hoàn toàn**, dán nội dung file `PHIEU_QC_PHIEN_MOI.md` để 1 AI khác phiên chấm kiểm tra lô trước khi bạn mang đi chạy hàng loạt!
 
 ### Bước 5 — Caption, Comment & Chốt Giao
-- **👤 Bạn làm:** Chọn video đạt; đưa link affiliate nếu chưa đưa.
+- **👤 Bạn làm:** Chọn video đạt, nói rõ video nào loại và vì sao; đưa link affiliate nếu chưa đưa.
+- **🤖 AI tự làm:** Đánh dấu video bạn loại (không cần viết caption cho video đó; loại nhầm thì thêm `--bo` thay cho `--ly-do`):
+  ```bash
+  python src/viec.py loai P001 P001-V0003 --ly-do "Hộp bị méo"
+  ```
 - **🤖 AI tự làm:** Viết caption (dưới `110` ký tự, đúng `5` hashtag, có `#ad` và hashtag tên sản phẩm) và comment (có `(paid link)` ngay trước link), rồi chạy bước kiểm cuối:
   ```bash
   python src/viec.py chot-giao P001 --lo 1

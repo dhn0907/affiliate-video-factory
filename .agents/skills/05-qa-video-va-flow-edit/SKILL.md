@@ -38,6 +38,13 @@ Trước khi chạy hàng loạt `lo.csv`, **mở 1 hội thoại AI hoàn toàn
 ## 6. Caption, Comment & Chốt Giao
 Viết **sau khi người dùng chốt video** (hoặc sớm hơn nếu họ yêu cầu), điền vào `lo.csv`. Video mồi là lô 0.
 
+**Video hỏng trong lô:** khi **người dùng quyết định loại** (AI chỉ đề xuất), đánh dấu; không xoá dòng trong `lo.csv`, không viết caption giả:
+```bash
+python src/viec.py loai <MA_SP> <MA_VIDEO> --ly-do "<vi sao loai>"     # macOS: python3
+python src/viec.py loai <MA_SP> <MA_VIDEO> --bo                       # bo danh dau neu loai nham
+```
+Mã đã loại không cấp lại; prompt và caption của nó vẫn tính khi chống trùng. Đánh dấu hoặc bỏ đánh dấu làm phiếu giao cũ hết hiệu lực, phải chạy lại `chot-giao`.
+
 **Caption**
 - Dưới `110` ký tự (109 đạt, 110 trượt), tính cả emoji, khoảng trắng và hashtag.
 - Đúng `5` hashtag, không lặp, **bắt buộc có `#ad` và hashtag tên sản phẩm**. Đặt `#ad` ở đầu caption.
@@ -48,7 +55,7 @@ Viết **sau khi người dùng chốt video** (hoặc sớm hơn nếu họ yê
 
 **Cả hai:** không ghi mã video, không nhắc giá/khuyến mãi, không hứa hẹn y tế.
 
-Bước cuối trước khi đăng, máy kiểm lại toàn bộ; caption hoặc comment còn trống là `ERROR`:
+Bước cuối trước khi đăng, máy kiểm lại toàn bộ; video không bị loại mà còn trống caption hoặc comment là `ERROR`. Phiếu giao ghi rõ mã đạt và mã loại; chỉ đăng mã đạt:
 ```bash
 python src/viec.py chot-giao <MA_SP> --lo 1     # macOS: python3
 ```

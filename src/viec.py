@@ -12,6 +12,8 @@ Windows dung "python", macOS dung "python3":
     python src/viec.py chot-mau P001 --clip P001-V0001 --video <file.mp4> --ghi-chu "Goc tinh ban go"
     python src/viec.py mo-lo P001 --so-luong 10
     python src/viec.py kiem-lo P001 --lo 1           (kiem prompt; caption/comment trong thi WARN)
+    python src/viec.py loai P001 P001-V0003 --ly-do "Mep hop bi meo"   (CHI chay khi nguoi dung quyet dinh loai)
+    python src/viec.py loai P001 P001-V0003 --bo     (bo danh dau neu loai nham)
     python src/viec.py chot-giao P001 --lo 1         (buoc cuoi; caption/comment trong thi ERROR)
     python src/viec.py ghi-so-lieu P001 P001-V0001 --views 2500 --hold3s 52.5
     python src/viec.py trang-thai [P001]
@@ -315,6 +317,7 @@ def cmd_tao_sp(args):
         "pilot_ghi_chu_vat_ly": "",
         "so_lo_da_mo": 0,
         "cac_lo": {},
+        "video_loai": {},
         "ma_video_tiep_theo": 1,
     }
     save_state(sp_dir, state)
@@ -499,6 +502,44 @@ def cmd_mo_lo(args):
     print(f"  - Viet xong chay   : {VIEC} kiem-lo {code} --lo {lo_so}")
 
 
+def cmd_loai(args):
+    """Danh dau hoac bo danh dau mot video hong. Dong trong lo.csv va ma video giu nguyen."""
+    sp_dir, state = mo_sp(args.ma_sp)
+    code, ma = state["ma_sp"], args.ma_video.strip().upper()
+    lo_so = next((int(n) for n, codes in state["cac_lo"].items() if ma in codes), None)
+    if lo_so is None:
+        dung(f"Ma '{args.ma_video}' khong thuoc lo nao da mo cua {code}.")
+    loai = state.setdefault("video_loai", {})
+    if args.bo:
+        if ma not in loai:
+            dung(f"{ma} chua bi loai.")
+        del loai[ma]
+    else:
+        ly_do = " ".join((args.ly_do or "").split())
+        if not ly_do:
+            dung("Can --ly-do: ghi ngan gon vi sao nguoi dung loai video nay.")
+        if ma in loai:
+            dung(f"{ma} da bi loai truoc do ({loai[ma]['ly_do']}).")
+        loai[ma] = {"ly_do": ly_do, "luc": bay_gio()}
+
+    # Huy phieu truoc khi luu trang thai: neu dung giua chung thi thua mot lan chot lai, khong dang nham.
+    giao = thu_muc_lo(sp_dir, lo_so) / "giao.json"
+    co_phieu = giao.exists()
+    if co_phieu:
+        phieu = doc_json(giao)
+        phieu.update(dat=False, san_sang_dang=False, ma_dat=[],
+                     het_hieu_luc=f"{ma} vua {'bo danh dau loai' if args.bo else 'bi loai'} luc {bay_gio()}, phai kiem lai")
+        ghi_json(giao, phieu)
+    if state["giai_doan"] == f"DA_CHOT_GIAO_LO_{lo_so:02d}":
+        state["giai_doan"] = f"LO_{lo_so:02d}_CAN_CHOT_LAI"
+    save_state(sp_dir, state)
+    print(f"[OK] {ma} (lo {lo_so:02d}): " + ("da bo danh dau loai." if args.bo else f"DA LOAI — {loai[ma]['ly_do']}"))
+    print("  - Giu nguyen dong nay trong lo.csv; ma khong cap lai cho video khac.")
+    if co_phieu:
+        print("  - Phieu giao cu da het hieu luc.")
+    print(f"  - Chot giao: {VIEC} chot-giao {code} --lo {lo_so}")
+
+
 def kiem_lo(args, chot: bool):
     sp_dir, state = mo_sp(args.ma_sp)
     code, lo_so = state["ma_sp"], args.lo
@@ -510,10 +551,12 @@ def kiem_lo(args, chot: bool):
     doi_cong_1a(sp_dir, state)
 
     da_dung = [b for b in doc_json(sp_dir / "da_dung.json")["ban_ghi"] if b["lo"] != lo_so]
+    da_loai = {m: v["ly_do"] for m, v in state.get("video_loai", {}).items() if m in ma_mong_doi}
+    ma_giu = [m for m in ma_mong_doi if m not in da_loai]
     rows, loi_chung = lint.doc_lo(lo_csv)
     ket_qua, loi_lo, con_thieu = lint.lint_lo(
         rows, ma_mong_doi, state.get("hashtag_sp", ""), state.get("link_affiliate", ""),
-        da_dung, args.duration, chot)
+        da_dung, args.duration, chot, da_loai)
     buoc = "CHOT GIAO" if chot else "KIEM PROMPT"
     n_err = lint.in_ket_qua(ket_qua, loi_chung + loi_lo, f"{buoc} | {code} lo {lo_so:02d} | {args.duration}s")
 
@@ -527,6 +570,8 @@ def kiem_lo(args, chot: bool):
         "lint_errors": n_err,
         "san_sang_dang": chot and n_err == 0,
         "thieu_link_affiliate": not state.get("link_affiliate"),
+        "ma_dat": [] if n_err else ma_giu,
+        "ma_loai": [{"ma_video": m, "ly_do": v} for m, v in da_loai.items()],
         "con_thieu": con_thieu,
         "lo_csv_sha256": sha256(lo_csv.read_bytes()),
         "ngay_kiem": bay_gio(),
@@ -544,8 +589,10 @@ def kiem_lo(args, chot: bool):
         state["giai_doan"] = f"DA_CHOT_GIAO_LO_{lo_so:02d}" if chot else f"LO_{lo_so:02d}_DAT_LINTER"
         save_state(sp_dir, state)
     print(f"\n[OK] LO {lo_so:02d} DAT 0 ERROR ({buoc}). Phieu giao: {giao}")
+    print(f"  - DAT  ({len(ma_giu)}): {', '.join(ma_giu) or 'khong co'}")
+    print(f"  - LOAI ({len(da_loai)}): {', '.join(f'{m} ({v})' for m, v in da_loai.items()) or 'khong co'}")
     if chot:
-        print("  -> Du caption va comment, san sang dang.")
+        print("  -> Cac ma DAT da du caption va comment, san sang dang.")
         return
     if con_thieu or not state.get("link_affiliate"):
         print(f"  -> CON THIEU: {len(con_thieu)} dong chua du caption/comment"
@@ -624,6 +671,13 @@ def main():
         p.add_argument("--lo", type=int, required=True, help="So lo (0 = video moi)")
         p.add_argument("--duration", type=int, default=13)
 
+    p = sub.add_parser("loai", help="Ghi nhan nguoi dung LOAI mot video hong (hoac --bo de bo danh dau)")
+    p.add_argument("ma_sp")
+    p.add_argument("ma_video", help="Ma video trong lo da mo (VD: P001-V0003)")
+    nhom = p.add_mutually_exclusive_group(required=True)
+    nhom.add_argument("--ly-do", help="Vi sao loai")
+    nhom.add_argument("--bo", action="store_true", help="Bo danh dau loai")
+
     p = sub.add_parser("ghi-so-lieu", help="Ghi so lieu thuc te 48h vao so_lieu_48h.tsv")
     p.add_argument("ma_sp")
     p.add_argument("clip_code")
@@ -649,6 +703,7 @@ def main():
         "mo-lo": cmd_mo_lo,
         "kiem-lo": lambda a: kiem_lo(a, chot=False),
         "chot-giao": lambda a: kiem_lo(a, chot=True),
+        "loai": cmd_loai,
         "ghi-so-lieu": cmd_ghi_so_lieu,
         "trang-thai": cmd_trang_thai,
     }[args.cmd](args)

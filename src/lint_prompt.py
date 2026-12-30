@@ -387,13 +387,16 @@ def doc_lo(path: Path):
     return rows, loi_file
 
 
-def lint_lo(rows, ma_mong_doi, hashtag_sp, link_aff, da_dung, duration=13, chot=False):
+def lint_lo(rows, ma_mong_doi, hashtag_sp, link_aff, da_dung, duration=13, chot=False, da_loai=None):
     """
     Kiem ca lo. ma_mong_doi: dung cac ma da cap cho lo, theo thu tu.
     da_dung: ban ghi cua CAC LO KHAC [{"ma","prompt","caption","lo"}].
     chot=True (buoc chot giao cuoi): caption/comment trong la ERROR thay vi WARN.
+    da_loai: {ma: ly_do} cac video nguoi dung da loai. Dong do van kiem ma, prompt va van tinh khi chong trung,
+    nhung khong doi va khong soi caption/comment vi se khong dang.
     Tra ve (ket_qua_tung_dong, loi_chung, con_thieu).
     """
+    da_loai = da_loai or {}
     chung, ket_qua, con_thieu = [], [], []
     muc_thieu = "ERROR" if chot else "WARN"
     if not link_aff:
@@ -402,6 +405,9 @@ def lint_lo(rows, ma_mong_doi, hashtag_sp, link_aff, da_dung, duration=13, chot=
     thieu = [m for m in ma_mong_doi if m not in ma_co]
     if thieu:
         chung.append(loi("ERROR", "MA-THIEU", f"Lo thieu ma: {', '.join(thieu)}."))
+
+    if chot and ma_mong_doi and all(m in da_loai for m in ma_mong_doi):
+        chung.append(loi("ERROR", "LO-LOAI-HET", "Moi video trong lo deu da bi loai, khong co gi de dang."))
 
     ma_cu = {b["ma"]: b["lo"] for b in da_dung}
     prompt_cu = {b["prompt"]: b["ma"] for b in da_dung if b.get("prompt")}
@@ -412,6 +418,9 @@ def lint_lo(rows, ma_mong_doi, hashtag_sp, link_aff, da_dung, duration=13, chot=
         ma, caption, comment = ma_co[i], r["caption"], r["comment_link"]
         res = lint_one_prompt(ma or f"DONG-{i + 1}", r["prompt"], duration)
         iss = res["issues"]
+        loai = ma in da_loai
+        if loai:
+            res["loai"] = da_loai[ma]
 
         if not ma:
             iss.append(loi("ERROR", "MA-THIEU", "Dong nay thieu ma video."))
@@ -437,18 +446,19 @@ def lint_lo(rows, ma_mong_doi, hashtag_sp, link_aff, da_dung, duration=13, chot=
             thay_prompt.setdefault(dv, ma or f"dong {i + 1}")
 
         trong = [ten for ten, v in (("caption", caption), ("comment", comment)) if not v.strip()]
-        if trong:
+        if trong and not loai:
             con_thieu.append({"ma_video": ma, "thieu": trong})
             iss.append(loi(muc_thieu, "CON-THIEU", f"Chua co {' va '.join(trong)}."))
         if caption.strip():
-            iss.extend(lint_caption(caption, hashtag_sp, link_aff))
+            if not loai:
+                iss.extend(lint_caption(caption, hashtag_sp, link_aff))
             cap = chuan_caption(caption)
             if cap in thay_caption:
                 iss.append(loi("ERROR", "TRUNG-CAPTION", f"Caption giong het {thay_caption[cap]} trong lo."))
             if cap in caption_cu:
                 iss.append(loi("ERROR", "TRUNG-CAPTION", f"Caption giong het {caption_cu[cap]} da dung."))
             thay_caption.setdefault(cap, ma or f"dong {i + 1}")
-        if comment.strip():
+        if comment.strip() and not loai:
             iss.extend(lint_comment(comment, link_aff, chot))
         ket_qua.append(res)
     return ket_qua, chung, con_thieu
@@ -467,7 +477,8 @@ def in_ket_qua(ket_qua, loi_chung, tieu_de: str) -> int:
         tat_ca.extend(iss)
         levels = {x["level"] for x in iss}
         tag = "KHONG DAT" if "ERROR" in levels else ("DAT (CANH BAO)" if levels else "DAT 100%")
-        print(f"\n[{tag}] {res['code']} ({res['words']} tu | {res['scenes']} canh)")
+        loai = f" | DA LOAI: {res['loai']}" if "loai" in res else ""
+        print(f"\n[{tag}] {res['code']} ({res['words']} tu | {res['scenes']} canh){loai}")
         for x in iss:
             print(f"  [{x['level']:<5}] {x['rule']:<13} {x['message']}")
     n_err = sum(x["level"] == "ERROR" for x in tat_ca)
