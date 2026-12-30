@@ -7,15 +7,20 @@ Bộ khung gọn nhẹ, đa nền tảng (**Windows & macOS**) giúp sản xuấ
 - **Tự do 100%:** Không ép khuôn kịch bản hay công thức Hook — người mới hoàn toàn tự do sáng tạo theo phong cách riêng.
 - **Quy trình 2 Pha thực chiến:** **Chạy Mồi 1 Video chuẩn vật lý (`Pilot`)** → chốt mẫu → **Bung 1 Lô `N` video (`lo.csv`)** kế thừa toàn bộ khóa vật lý đã thắng!
 
-## Cài đặt nhanh trong 1 phút
-1. Yêu cầu máy có **Python 3.9 trở lên** và **ffmpeg** *(tùy chọn cài thêm `python -m pip install numpy`, macOS: `python3 -m pip install numpy`, nếu muốn bật máy đo giây chết `tempo.py`)*.
+## Cài đặt
+Chưa từng dùng Terminal? Làm theo [hướng dẫn cài đặt từng bước cho Windows và macOS](HUONG_DAN_NGUOI_MOI.md#muc-3). Đã quen thì làm nhanh:
+1. Cài **Python 3.9 trở lên** và **ffmpeg** *(tùy chọn: `numpy`, để đo đoạn đứng hình)*.
 2. Mở thư mục gốc repo này bằng **Antigravity** (hoặc AI Agent hỗ trợ `.agents/skills/`).
-3. Chạy kiểm tra công cụ cục bộ:
+3. Kiểm tra công cụ. Phải có `[OK]` ở `python`, `ffmpeg` và `ffprobe`:
    ```bash
    python src/viec.py cai-dat      # Windows
    python3 src/viec.py cai-dat     # macOS
    ```
-4. Nhắn cho AI: **`"Làm video affiliate cho sản phẩm này, mã P001: <link Amazon>, link affiliate: <link của bạn>"`** — AI sẽ tự chạy từng bước và dừng đúng 2 cổng duyệt! Mã sản phẩm (`P001`, `P002`…) do bạn đặt; mã video (`P001-V0001`…) máy tự cấp.
+4. Nhắn cho AI: **`"Làm video affiliate cho sản phẩm này, mã P001: <link Amazon>, link affiliate: <link của bạn>"`** — AI sẽ tự chạy từng bước và dừng đúng 2 cổng duyệt!
+
+**Mã sản phẩm:** làm một mình thì tự đặt `P001`, `P002`…; làm trong nhóm có bảng mã chung thì lấy mã từ bảng đó, không tự đặt. Mã video (`P001-V0001`…) máy tự cấp.
+
+Gặp lỗi: xem [bảng lỗi thường gặp](HUONG_DAN_NGUOI_MOI.md#muc-5).
 
 ## Cấu trúc Repo (Siêu gọn — 100% đa nền tảng)
 - `AGENTS.md` — Luật điều phối tổng (AI tự nạp khi mở thư mục).
