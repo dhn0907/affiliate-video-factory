@@ -1,4 +1,4 @@
-# Affiliate Video Factory v3.0
+# Affiliate Video Factory v3.1
 
 > **Người mới bắt đầu đọc ngay:** [HUONG_DAN_NGUOI_MOI.md](HUONG_DAN_NGUOI_MOI.md)
 
@@ -8,22 +8,25 @@ Bộ khung gọn nhẹ, đa nền tảng (**Windows & macOS**) giúp sản xuấ
 - **Quy trình 2 Pha thực chiến:** **Chạy Mồi 1 Video chuẩn vật lý (`Pilot`)** → chốt mẫu → **Bung 1 Lô `N` video (`lo.csv`)** kế thừa toàn bộ khóa vật lý đã thắng!
 
 ## Cài đặt nhanh trong 1 phút
-1. Yêu cầu máy có **Python 3** và **ffmpeg** *(tùy chọn cài thêm `pip install numpy` nếu muốn bật máy đo giây chết `tempo.py`)*.
+1. Yêu cầu máy có **Python 3.9 trở lên** và **ffmpeg** *(tùy chọn cài thêm `python -m pip install numpy`, macOS: `python3 -m pip install numpy`, nếu muốn bật máy đo giây chết `tempo.py`)*.
 2. Mở thư mục gốc repo này bằng **Antigravity** (hoặc AI Agent hỗ trợ `.agents/skills/`).
 3. Chạy kiểm tra công cụ cục bộ:
    ```bash
-   python src/viec.py cai-dat
+   python src/viec.py cai-dat      # Windows
+   python3 src/viec.py cai-dat     # macOS
    ```
-4. Nhắn cho AI: **`"Làm video affiliate cho sản phẩm này, mã PRD0001: <link Amazon>"`** — AI sẽ tự chạy từng bước và dừng đúng 2 cổng duyệt!
+4. Nhắn cho AI: **`"Làm video affiliate cho sản phẩm này, mã P001: <link Amazon>, link affiliate: <link của bạn>"`** — AI sẽ tự chạy từng bước và dừng đúng 2 cổng duyệt! Mã sản phẩm (`P001`, `P002`…) do bạn đặt; mã video (`P001-V0001`…) máy tự cấp.
 
 ## Cấu trúc Repo (Siêu gọn — 100% đa nền tảng)
 - `AGENTS.md` — Luật điều phối tổng (AI tự nạp khi mở thư mục).
 - `HUONG_DAN_NGUOI_MOI.md` — Hướng dẫn từng bước cho người mới (AI làm gì · Người làm gì).
-- `.agents/skills/` — **6 skill tinh gọn** (`01-ho-so-san-pham` → `06-hoc-so-lieu-48h`).
+- `.agents/skills/` — **6 skill tinh gọn** (`01-ho-so-san-pham` → `06-hoc-so-lieu-48h`), kèm [Sổ lỗi Flow](.agents/skills/04-vat-ly-va-prompt-flow/so-loi-flow.md) dùng chung cho mọi sản phẩm.
 - `src/` — Bộ công cụ Python chạy cả Windows & macOS:
-  - `viec.py` — Quản lý sản phẩm, 2 cổng duyệt, chuyển từ Pha Mồi sang Pha Bung Lô (`lo.csv`), chống trùng và lưu số liệu 48h.
-  - `lint_prompt.py` — Bộ kiểm tra Vật lý & Tuân thủ cho 1 prompt hoặc cả lô `lo.csv` (`≤ 600 từ`, `2–4 cảnh`, `≥ 2.0s/cảnh`, `0 cm/mm`, `0 giá/y tế/phi vật lý`).
+  - `viec.py` — Quản lý sản phẩm, 2 cổng duyệt, chuyển từ Pha Mồi sang Pha Bung Lô (`lo.csv`), chống trùng, chốt giao và lưu số liệu 48h.
+  - `lint_prompt.py` — Bộ kiểm tra Vật lý & Tuân thủ cho prompt, caption và comment (tối đa `5 cảnh`, mỗi cảnh từ `1.2s`, trên `600 từ` cảnh báo, trên `900 từ` là lỗi, `0 cm/mm`, `0 giá/y tế/phi vật lý`).
   - `qa_video.py` + `tempo.py` + `study.py` — Cắt 12 khung hình + tách `.mp3` + phát hiện đoạn đứng hình.
   - `ghep_anh.py` — Công cụ dự phòng ghép ảnh tham chiếu 16:9 nền trắng.
+  - `chung.py` — Hàm dùng chung.
+- `tests/` — Test tự động, không cần cài thêm gì: `python -m unittest discover -s tests` (macOS: `python3`).
 - `templates/MAU_HO_SO_10_MUC.md` — Khuôn Hồ sơ Sự thật Sản phẩm 10 mục.
 - `du-lieu/` — Nơi chứa dữ liệu sản phẩm và video riêng của bạn *(đã đưa vào `.gitignore`, không bị lộ khi đẩy Git)*.

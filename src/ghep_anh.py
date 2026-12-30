@@ -8,32 +8,21 @@ Chi dung script nay lam phuong an du phong khi can ghep nhanh anh that sach nen!
 """
 
 import argparse
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-
-def find_ffmpeg() -> str:
-    found = shutil.which("ffmpeg")
-    if found:
-        return found
-    for c in [
-        Path(r"D:\AI Agent\projects\01_video-affiliate-amazon\factory\tools\ffmpeg\ffmpeg-9.1-essentials_build\bin\ffmpeg.exe"),
-        Path(r"D:\Viral Hub\out\ffmpeg-tools\ffmpeg-9.1-essentials_build\bin\ffmpeg.exe"),
-    ]:
-        if c.exists():
-            return str(c)
-    return ""
+from chung import find_bin, sua_console
 
 
 def main():
+    sua_console()
     parser = argparse.ArgumentParser(description="Ghep 2-4 anh san pham thanh 1 anh tham chieu 16:9 nen trang")
-    parser.add_argument("input_dir", help="Thu muc chua 2-4 anh san pham (0% chu/banner)")
+    parser.add_argument("input_dir", help="Thu muc chua 2-4 anh san pham (0%% chu/banner)")
     parser.add_argument("output_path", help="Duong dan file anh dau ra (.png/.jpg)")
     args = parser.parse_args()
 
-    ffmpeg = find_ffmpeg()
+    ffmpeg = find_bin("ffmpeg")
     if not ffmpeg:
         print("[ERROR] Khong tim thay ffmpeg.")
         sys.exit(1)
