@@ -255,13 +255,16 @@ def cmd_cai_dat(_args):
     print(f"  [OK]   python   -> {sys.executable} ({sys.version.split()[0]})")
     if sys.version_info < (3, 9):
         print("  [THIEU] Can Python 3.9 tro len.")
-    for tool in ["ffmpeg", "ffprobe", "yt-dlp"]:
+    for tool in ["ffmpeg", "ffprobe", "yt-dlp", "rea-video"]:
         path = find_bin(tool)
         if path:
-            print(f"  [OK]   {tool:<8} -> {path}")
+            print(f"  [OK]   {tool:<9} -> {path}")
+        elif tool == "yt-dlp":
+            print(f"  [TUY CHON] {tool:<9} -> Chua tim thay (can khi tai clip viral mau)")
+        elif tool == "rea-video":
+            print(f"  [TUY CHON] {tool:<9} -> Chua tim thay (cai them neu muon mo sau clip viral mau)")
         else:
-            opt = " (tuy chon, can khi tai clip mau)" if tool == "yt-dlp" else " (CAN CAI de chot mau va QA video)"
-            print(f"  [THIEU] {tool:<7} -> Chua tim thay{opt}")
+            print(f"  [THIEU] {tool:<8} -> Chua tim thay (CAN CAI de chot mau va QA video)")
     try:
         import numpy  # noqa: F401
         print("  [OK]   numpy    -> San sang chay tempo.py (bat giay chet)")

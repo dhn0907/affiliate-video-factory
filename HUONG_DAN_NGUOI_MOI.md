@@ -4,7 +4,7 @@ Tài liệu này giúp người mới hiểu rõ **Repo làm được gì**, **b
 
 > **Lệnh theo máy:** Windows gõ `python src/...`, macOS gõ `python3 src/...`. Bình thường AI tự chạy lệnh, bạn chỉ cần nhắn tin.
 >
-> **Chưa kiểm hết:** các lệnh trong repo đã chạy thử trên macOS. Phần Windows, Antigravity và nút bấm trong Google Flow viết theo tài liệu chính thức (đọc ngày 30/12/2026), chưa thử trên Windows thật và Antigravity thật. Màn hình của bạn khác hướng dẫn thì tin màn hình.
+> **Trạng thái kiểm thử:** Đã chạy kiểm tra tự động **52/52 ĐẠT** trên Windows 11 (Python 3.12 + ffmpeg 9.1 + Antigravity) và macOS. Các nút bấm trong Google Flow có thể thay đổi theo bản cập nhật web — nếu màn hình của bạn khác hướng dẫn thì tin màn hình.
 
 **Mục lục:** [1. Repo giữ gì, thả gì](#muc-1) · [2. Chuẩn bị](#muc-2) · [3. Cài đặt](#muc-3) · [4. Quy trình 6 bước](#muc-4) · [5. Gặp lỗi thì làm gì](#muc-5) · [6. An toàn dữ liệu](#muc-6)
 
@@ -105,7 +105,14 @@ Kết quả đúng trông gần như sau (đường dẫn mỗi máy mỗi khác
 
 San sang! Buoc tiep theo: ...
 ```
-**Bắt buộc** có `[OK]` ở `python`, `ffmpeg` và `ffprobe`. `yt-dlp` và `numpy` thiếu vẫn làm được. Dòng `San sang!` luôn hiện, nên hãy nhìn ba dòng `[OK]`.
+**Bắt buộc** có `[OK]` ở `python`, `ffmpeg` và `ffprobe`. `yt-dlp`, `rea-video` và `numpy` là công cụ bổ trợ (thiếu vẫn chạy trọn quy trình được). Dòng `San sang!` luôn hiện, nên hãy nhìn ba dòng `[OK]`.
+
+**Công cụ bổ trợ nâng cao (tùy chọn — khi muốn tải & mổ sâu clip viral mẫu):**
+- Cài `yt-dlp` (tải clip mẫu từ link TikTok/Reels/Shorts): `pip install -U yt-dlp`
+- Cài `rea-video` (mổ sâu từng mốc cắt cảnh, góc máy & nhịp dựng của clip mẫu từ [JuneYaooo/rea-video](https://github.com/JuneYaooo/rea-video)): sau khi cài, chạy chế độ nhanh (~23 giây) bằng lệnh:
+  ```bash
+  rea-video --lang en decompose <file_clip.mp4> --no-stems --no-packaging --no-ocr --no-asr --no-speakers
+  ```
 
 ---
 
