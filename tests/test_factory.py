@@ -99,6 +99,12 @@ class LinterPrompt(unittest.TestCase):
         self.assertIn("R0-TRONG", rules(lint_p("  ")))
         self.assertIn("R3-LINK", rules(lint_p(prompt(them=LINK))))
 
+    def test_an_toan_tre_em(self):
+        self.assertIn("R13-SAFE", rules(lint_p(prompt(them="A five-year-old boy plunges his fist down."))))
+        self.assertIn("R13-SAFE", rules(lint_p(prompt(them="A 5-year-old girl smiles warmly.")), "WARN"))
+        self.assertNotIn("R13-SAFE", rules(lint_p(prompt(them="A 28-year-old couple gently holds hands."))))
+        self.assertNotIn("R13-SAFE", rules(lint_p(prompt(them="A 28-year-old couple gently holds hands.")), "WARN"))
+
 
 class Gia(unittest.TestCase):
     CO_GIA = ["best price", "the price is right", "cheap deal", "save 20 percent", "only 19.99", "Only 19,99!",

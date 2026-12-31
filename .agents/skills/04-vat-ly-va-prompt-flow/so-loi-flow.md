@@ -48,6 +48,7 @@
 | Cảnh vắng người rồi mới có tay thò vào | Ghi "runs in from the left" | `She is already in frame, one hand reaching for the [product].` |
 | Mặt mếu dù đang vui | Dùng chữ "teary" | `a big open smile and bright, dry, happy eyes` |
 | Nhân vật quay lại ở cảnh cuối biến thành người khác hẳn | Vắng mặt >3 giây ở các cảnh cận tay giữa clip, sang cảnh cuối chỉ gọi tắt `"the boy / the woman"` nên AI quên mặt | Bắt buộc nhắc lại gọn 3 điểm neo nhận diện khi quay lại: `the exact same [person] with [same hair] wearing the [same color/style top]` *(với trẻ em không ghi số tuổi cụ thể)* |
+| Bị bộ lọc an toàn Google Flow chặn video | Ghi số tuổi cụ thể của trẻ em (`5-year-old / five-year-old`) đi kèm động từ mạnh (`plunge / submerge / bury / rip / tear`), đồ ngủ (`pajamas`), hoặc phòng tối + `"close your eyes"` | Mặc định dùng **100% nhân vật người lớn** (đặc biệt khi bung lô hàng loạt); nếu bắt buộc có trẻ em thì **cấm ghi số tuổi cụ thể**, chỉ dùng động từ nhẹ nhàng, trang phục thường ngày kín đáo trong phòng sáng |
 
 ## 6. Vật có mặt trước, mặt sau (ảnh, màn hình, thiệp)
 | Lỗi | Nguyên nhân | Câu khoá |

@@ -60,6 +60,16 @@ MEDICAL_RX = re.compile(
     re.IGNORECASE,
 )
 
+# ---- R13: Bo loc an toan tre em cua Google Flow ----
+_TUOI_TRE = r"(?:\b(?:[1-9]|1[0-7]|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen)[- ]year[- ]olds?\b)"
+CHILD_AGE_RX = re.compile(_TUOI_TRE, re.IGNORECASE)
+CHILD_WORD_RX = re.compile(r"\b(?:child|children|kid|kids|toddler|baby|boy|girl|son|daughter|grandson|granddaughter)\b", re.IGNORECASE)
+CHILD_RISK_RX = re.compile(
+    r"\b(?:pajamas?|pyjamas?|onesie|underwear|plunge(?:s|d|ing)?|submerge(?:s|d|ing)?|bur(?:y|ies|ied|ying)|"
+    r"rip(?:s|ped|ping)?|tear(?:s|ing)?|shove(?:s|d|ing)?|thrust(?:s|ing)?|close (?:your|his|her|their) eyes)\b",
+    re.IGNORECASE,
+)
+
 # ---- Gia & khuyen mai ----
 _SO_CHU = (r"(?:\d[\d.,]*|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|"
            r"twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)")
@@ -291,6 +301,17 @@ def lint_one_prompt(code: str, text: str, duration: int = 13):
     m_med = MEDICAL_RX.search(low)
     if m_med:
         add("ERROR", "R12-MED", f"Cam hua hen y te/chua benh ('{m_med.group(0)}').")
+
+    # R13: Bo loc an toan tre em cua Google Flow (tranh bi chan oan khi chay lo)
+    m_age = CHILD_AGE_RX.search(low)
+    m_child = CHILD_WORD_RX.search(low)
+    m_risk = CHILD_RISK_RX.search(low)
+    if m_age and m_risk:
+        add("ERROR", "R13-SAFE", f"De bi bo loc an toan Google Flow chan: tuoi tre em ('{m_age.group(0)}') + tu nhay cam/dong tu manh ('{m_risk.group(0)}') -> chuyen sang nhan vat nguoi lon hoac bo so tuoi & doi dong tu nhe.")
+    elif m_age:
+        add("WARN", "R13-SAFE", f"Khong nen ghi so tuoi cu the cho tre em ('{m_age.group(0)}') -> uu tien nhan vat nguoi lon de tranh bo loc an toan Flow.")
+    elif m_child and m_risk:
+        add("WARN", "R13-SAFE", f"Canh bao bo loc an toan Flow: co tre em ('{m_child.group(0)}') di cung '{m_risk.group(0)}' -> doi sang nguoi lon hoac dung tu thu cong nhe nhang.")
 
     return {"code": code, "words": words, "scenes": len(segs), "issues": issues}
 
