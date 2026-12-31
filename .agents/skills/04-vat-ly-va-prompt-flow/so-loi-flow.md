@@ -24,6 +24,7 @@
 | Logo bị nhân đôi, sai mặt, sai chữ | Chỉ tả logo ở đầu prompt; chữ trên ảnh tham chiếu bị méo | Soi kỹ chữ trên ảnh tham chiếu, rồi nhắc lại ngay trong cảnh cận: `exactly one small logo reading "[NAME]" at the [bottom left of the front face], the only logo` |
 | Sản phẩm mang hoạ tiết của vỏ hộp | Hộp và sản phẩm lẫn vào nhau | `the top of the product is completely blank` |
 | Sản phẩm quá nhỏ hoặc quá to | Không so với vật quen | So với bàn tay hoặc bề ngang khung hình, không ghi số đo |
+| Sản phẩm / thành phẩm bị phình to khổng lồ ở cảnh kết | Đặt vật sát tiền cảnh phía trước nhân vật mà không khóa cùng mặt phẳng độ sâu với vật đối chiếu | Đặt ngang hàng cùng khoảng cách tới máy quay ngay cạnh vật đối chiếu thật: `standing side by side at the exact same distance from the camera as the [reference object], true life-size and clearly shorter than the [reference object] beside it` |
 | Nhãn viết hoa trong prompt bị in lên hình | AI hiểu nhãn là chữ cần hiện | Gọi vật bằng chữ thường: `the beach picture`; thêm `no title and no other words` |
 | Sản phẩm biến dạng ở cảnh không cần nó | Nhắc tên sản phẩm thừa | Cảnh cận vật nào chỉ tả vật đó: `Only [her phone] on the table fills the frame.` |
 
