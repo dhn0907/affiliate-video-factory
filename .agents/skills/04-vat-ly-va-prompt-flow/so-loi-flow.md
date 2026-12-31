@@ -16,6 +16,7 @@
 | Kệ trống trơn hoặc hiện nhãn giá | Không tả hàng xung quanh và mép kệ | `shelves packed full of plain, solid-colored boxes with no words; every shelf edge is bare` |
 | Đồ vừa rơi mà tay vẫn cầm một cái y hệt | Không tả tay sau khi rơi | `the only [cup] in the scene; both her hands are now open and completely empty` |
 | Vật phụ bị nhân đôi giữa các cảnh | Không ghi số lượng, không gọi lại đúng vật cũ | `the same one single [tray] as before` |
+| 2 lớp vật lồng nhau bị lộ lõi sớm hoặc chồng sai chỗ | Lớp vỏ ngoài và lõi bên trong trùng màu nhau nên AI không phân biệt được ranh giới | Tạo độ tương phản màu rõ rệt giữa lớp ngoài và lớp trong: `a [contrasting pastel/dark] outer [shell] completely enclosing the [pure-white] inner [object]` |
 
 ## 3. Sản phẩm và chữ
 | Lỗi | Nguyên nhân | Câu khoá |
@@ -33,6 +34,10 @@
 | Hiện vòng sáng lạ khi chạm | Không tả phản hồi thật | `the button turns darker blue under her fingertip` |
 | Kết quả hiện ra trước khi thao tác | Hai bước nằm chung một cảnh | Bấm xong mới cắt sang kết quả; tả trạng thái trống trước đó: `the [tray] is empty` |
 | Bỏ bước, tay rối | Nhồi nhiều thao tác | Mỗi cảnh một thao tác, có điểm cầm và điểm đến |
+| Chỉ nhúng hờ đầu ngón tay thay vì ngập cả bàn tay | Ghi chung chung "holding/dipping" mà không tả điểm nắm và độ sâu kết thúc | Tả rõ nắm kín cả 5 ngón thành nắm đấm và điểm kết thúc chìm ngập tới cổ tay: `his entire right hand tightly clenched into a closed fist... plunges his whole closed fist straight down until his entire hand disappears completely below the surface up to his wrist` |
+| Bóc/mở vật bị đẻ thêm bàn tay thứ 3 | Tả "two hands peel" mà không phân vai tay giữ – tay bóc | Phân vai 1 đôi tay của 1 người: `One single pair of adult hands: the left hand steadies the base while the right hand peels away...` |
+| Vật đang úp/giấu bên trong tự lật hiện ra ở cảnh giữa | Nhắc lại tên phần bị giấu (dù có chữ "hidden/zero") làm AI bị nhiễu xuyên cảnh | Ở cảnh giữa **không nhắc tên phần bị giấu**, chỉ tả đúng phần đang lộ ra ngoài (VD: `only the thin bare stem sticking straight up out of the deep dark cavity`) |
+| Trạng thái giữa 2 cảnh bị gãy hoặc thao tác rót/chờ bị đứng hình | Cảnh trước cắt trước khi hoàn tất điểm dừng, hoặc chuỗi úp ngược → giấu → lật 180° làm rối bộ nhớ chung của Flow | Đóng khớp rõ điểm kết cảnh trước với khung mở đầu cảnh sau; cắt bỏ các bước rót/chờ trung gian dài dễ gây đứng hình (`tempo.py`) |
 
 ## 5. Người và ánh mắt
 | Lỗi | Nguyên nhân | Câu khoá |
@@ -42,6 +47,7 @@
 | Đầu cảnh đứng yên, cười với ống kính | Không tả hành động ở khung đầu | `In the very first frame she is already mid-step, eyes on the shelf.` |
 | Cảnh vắng người rồi mới có tay thò vào | Ghi "runs in from the left" | `She is already in frame, one hand reaching for the [product].` |
 | Mặt mếu dù đang vui | Dùng chữ "teary" | `a big open smile and bright, dry, happy eyes` |
+| Nhân vật quay lại ở cảnh cuối biến thành người khác hẳn | Vắng mặt >3 giây ở các cảnh cận tay giữa clip, sang cảnh cuối chỉ gọi tắt `"the boy / the woman"` nên AI quên mặt | Bắt buộc nhắc lại gọn 3 điểm neo nhận diện khi quay lại: `the exact same [person] with [same hair] wearing the [same color/style top]` *(với trẻ em không ghi số tuổi cụ thể)* |
 
 ## 6. Vật có mặt trước, mặt sau (ảnh, màn hình, thiệp)
 | Lỗi | Nguyên nhân | Câu khoá |
