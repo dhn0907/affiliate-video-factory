@@ -1,6 +1,11 @@
-# Private user data, affiliate links, media & temp QA outputs (NEVER commit to public Git)
-du-lieu/san-pham/*
-!du-lieu/san-pham/.gitkeep
+# Heavy media & temp QA outputs (keep text files inside du-lieu/ readable in Antigravity Strict mode)
+# Note: Do NOT commit personal affiliate links or private product folders inside du-lieu/ to a public repo!
+*.mp4
+*.mov
+*.mkv
+*.mp3
+*.wav
+_qa_tmp/
 du-lieu/00_DROP_HERE/*
 !du-lieu/00_DROP_HERE/.gitkeep
 __pycache__/
