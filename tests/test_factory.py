@@ -23,8 +23,8 @@ import viec  # noqa: E402
 CO_FFMPEG = bool(viec.find_bin("ffmpeg") and viec.find_bin("ffprobe"))
 LINK = "https://example.com/abc123"
 TAG = "#MayPhaCaPhe"
-CAP = f"#ad Slow mornings, sorted. {TAG} #coffee #kitchen #morning"
-COMMENT = f"Here it is: (paid link) {LINK}"
+CAP = "Slow mornings, sorted. #homefinds #giftideas #coffee #kitchen #morning"
+COMMENT = f"#ad Here it is: (paid link) {LINK}"
 CANH4 = [(0, 3.2), (3.2, 6.5), (6.5, 10), (10, 13)]
 
 
@@ -153,19 +153,16 @@ class CaptionComment(unittest.TestCase):
         self.assertEqual(self.cap(CAP + " #cozy"), {"CAPTION-TAG"})
         self.assertEqual(self.cap(CAP.replace("#morning", "#coffee")), {"CAPTION-TAG"})
 
-    def test_ad_tron_ven(self):
-        for thay in ("#adventure", "#ad-free", "#Ads"):
-            self.assertIn("CAPTION-AD", self.cap(CAP.replace("#ad", thay)), thay)
-        self.assertEqual(self.cap(CAP.replace("#ad", "#AD")), set())
+    def test_ad_dau_comment(self):
+        self.assertEqual(rules(lint.lint_comment(COMMENT, LINK, True)), set())
+        self.assertEqual(rules(lint.lint_comment(f"#AD Here it is: (paid link) {LINK}", LINK, True)), set())
+        self.assertIn("COMMENT-AD", rules(lint.lint_comment(f"Here it is: (paid link) {LINK}", LINK, True)))
+        self.assertIn("COMMENT-AD", rules(lint.lint_comment(f"Here it is #ad (paid link) {LINK}", LINK, True)))
+        self.assertIn("COMMENT-AD", rules(lint.lint_comment(f"#ad-free Here it is: (paid link) {LINK}", LINK, True)))
 
-    def test_ad_khong_dung_dau_chi_canh_bao(self):
-        iss = lint.lint_caption(CAP[4:] + " #ad", TAG, LINK)
-        self.assertEqual((rules(iss), rules(iss, "WARN")), (set(), {"CAPTION-AD"}))
-
-    def test_hashtag_san_pham(self):
-        self.assertEqual(self.cap(CAP.replace(TAG, TAG + "Pro")), {"CAPTION-SP"})
-        self.assertEqual(self.cap(CAP.replace(TAG, TAG.lower())), set())
-        self.assertIn("CAPTION-SP", self.cap(CAP, tag=""))
+    def test_caption_khong_bat_ad_va_ten_sp(self):
+        self.assertEqual(self.cap(CAP, tag=""), set())
+        self.assertEqual(self.cap("Simple cozy vibe #home #desk #decor #cozy #daily", tag="#OtherProduct"), set())
 
     def test_ma_video(self):
         self.assertIn("CAPTION-MA", self.cap("P001-V0002 " + CAP))
@@ -174,15 +171,15 @@ class CaptionComment(unittest.TestCase):
     def test_link(self):
         def c(text, link=LINK, chot=True):
             return rules(lint.lint_comment(text, link, chot))
-        self.assertEqual(c(f"Here: {LINK}"), {"COMMENT-PAID"})
-        self.assertEqual(c(f"(paid link) {LINK} and {LINK}"), {"COMMENT-PAID"})
-        self.assertEqual(c("(paid link) https://example.com/other"), {"COMMENT-LINK"})
-        self.assertEqual(c("(paid link) example.com/abc123"), {"COMMENT-LINK"})
-        self.assertEqual(c(f"(paid link) {LINK}/"), {"COMMENT-LINK"})
+        self.assertEqual(c(f"#ad Here: {LINK}"), {"COMMENT-PAID"})
+        self.assertEqual(c(f"#ad (paid link) {LINK} and {LINK}"), {"COMMENT-PAID"})
+        self.assertEqual(c("#ad (paid link) https://example.com/other"), {"COMMENT-LINK"})
+        self.assertEqual(c("#ad (paid link) example.com/abc123"), {"COMMENT-LINK"})
+        self.assertEqual(c(f"#ad (paid link) {LINK}/"), {"COMMENT-LINK"})
         self.assertEqual(c(COMMENT, link=""), {"COMMENT-LINK"})
-        self.assertEqual(c(f"(paid link) {LINK}."), set())
-        self.assertEqual(c("Link soon"), {"COMMENT-LINK"})
-        self.assertEqual(c("Link soon", chot=False), set())
+        self.assertEqual(c(f"#ad (paid link) {LINK}."), set())
+        self.assertEqual(c("#ad Link soon"), {"COMMENT-LINK"})
+        self.assertEqual(c("#ad Link soon", chot=False), set())
 
     def test_suy_hashtag(self):
         self.assertEqual(viec.hashtag_tu_ten("Máy pha cà phê"), TAG)

@@ -47,10 +47,11 @@ Mã đã loại không cấp lại; prompt và caption của nó vẫn tính khi
 
 **Caption**
 - Dưới `110` ký tự (109 đạt, 110 trượt), tính cả emoji, khoảng trắng và hashtag.
-- Đúng `5` hashtag, không lặp, **bắt buộc có `#ad` và hashtag tên sản phẩm**. Đặt `#ad` ở đầu caption.
+- Đúng `5` hashtag, không lặp *(không bắt buộc `#ad` hay hashtag tên sản phẩm ở caption)*.
 
 **Comment**
-- Mỗi link phải có `(paid link)` ngay trước. VD: `Here it is: (paid link) <link affiliate>`.
+- **Bắt buộc đặt `#ad` ngay ở đầu comment.**
+- Mỗi link phải có `(paid link)` ngay trước. VD: `#ad Here it is: (paid link) <link affiliate>`.
 - Link phải trùng đúng link người dùng đã cung cấp. Chưa có link thì báo thiếu và hỏi, không tự ghép hay đoán.
 
 **Cả hai:** không ghi mã video, không nhắc giá/khuyến mãi, không hứa hẹn y tế.

@@ -350,7 +350,7 @@ def lint_chu_dang(ten: str, text: str, link_aff: str):
     return issues
 
 
-def lint_caption(caption: str, hashtag_sp: str, link_aff: str):
+def lint_caption(caption: str, hashtag_sp: str = "", link_aff: str = ""):
     issues = lint_chu_dang("Caption", caption, link_aff)
     n = len(caption)
     if n >= CAPTION_DUOI:
@@ -360,19 +360,13 @@ def lint_caption(caption: str, hashtag_sp: str, link_aff: str):
         issues.append(loi("ERROR", "CAPTION-TAG", f"Caption co {len(tags)} hashtag (phai dung {SO_HASHTAG})."))
     if len(set(tags)) != len(tags):
         issues.append(loi("ERROR", "CAPTION-TAG", "Caption lap lai cung mot hashtag."))
-    if "ad" not in tags:
-        issues.append(loi("ERROR", "CAPTION-AD", "Caption thieu hashtag '#ad'."))
-    elif not re.match(r"\s*#ad(?![\w-])", caption, re.I):
-        issues.append(loi("WARN", "CAPTION-AD", "Nen dat '#ad' o dau caption de nguoi xem thay ngay."))
-    if not hashtag_sp:
-        issues.append(loi("ERROR", "CAPTION-SP", "San pham chua co hashtag. Chay cap-nhat-sp --hashtag."))
-    elif chuan_tag(hashtag_sp) not in tags:
-        issues.append(loi("ERROR", "CAPTION-SP", f"Caption thieu hashtag ten san pham '{hashtag_sp}'."))
     return issues
 
 
 def lint_comment(comment: str, link_aff: str, chot: bool):
     issues = lint_chu_dang("Comment", comment, link_aff)
+    if not re.match(r"^\s*#ad(?![\w-])", comment, re.I):
+        issues.append(loi("ERROR", "COMMENT-AD", "Comment phai dat '#ad' ngay o dau comment (VD: #ad Here it is: (paid link) <link>)."))
     if not tim_link(comment):
         issues.append(loi("ERROR" if chot else "WARN", "COMMENT-LINK", "Comment chua co link affiliate."))
     return issues

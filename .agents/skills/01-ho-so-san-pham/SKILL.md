@@ -16,7 +16,7 @@ Chạy đầu tiên ngay khi người dùng gửi 1 link Amazon mới.
    python src/viec.py tao-sp P001 <ASIN> "<Ten san pham>" --link-aff "<link nguoi dung dua>" --hashtag TenSanPham
    ```
    - `--link-aff`: chỉ dùng đúng link affiliate người dùng cung cấp. Chưa có thì bỏ trống và báo còn thiếu; bổ sung sau bằng `cap-nhat-sp P001 --link-aff "<link>"`.
-   - `--hashtag`: hashtag tên sản phẩm, bắt buộc có trong mọi caption. Bỏ trống thì máy suy từ tên; tên dài thì nên tự đặt cho ngắn.
+   - `--hashtag`: *(tùy chọn)* hashtag gợi ý cho sản phẩm nếu muốn lưu tham khảo (không bắt buộc có trong caption).
    - Mã đã có thì máy từ chối tạo lại để không mất dữ liệu.
 2. Mở trực tiếp trang Amazon thật, đọc toàn bộ thông tin gốc (tiêu đề, mục `About this item`, bảng thông số kỹ thuật, mục `What's in the box`, và đánh giá thật) + chụp 1 ảnh đầu trang để xác minh đúng màu sắc đang chọn.
 3. **Kiểm tra 3 bẫy thực tế trên Amazon:**

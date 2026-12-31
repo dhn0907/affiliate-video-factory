@@ -169,7 +169,7 @@ Khi đã có 1 video mồi chuẩn làm gốc, bạn không cần dò lại vậ
   ```bash
   python src/viec.py loai P001 P001-V0003 --ly-do "Hộp bị méo"
   ```
-- **🤖 AI tự làm:** Viết caption (dưới `110` ký tự, đúng `5` hashtag, có `#ad` và hashtag tên sản phẩm) và comment (có `(paid link)` ngay trước link), rồi chạy bước kiểm cuối:
+- **🤖 AI tự làm:** Viết caption (dưới `110` ký tự, đúng `5` hashtag, không cần `#ad` hay hashtag tên sản phẩm) và comment (**bắt buộc đặt `#ad` ngay đầu comment** và `(paid link)` ngay trước link), rồi chạy bước kiểm cuối:
   ```bash
   python src/viec.py chot-giao P001 --lo 1
   ```
@@ -210,7 +210,7 @@ Máy in chữ không dấu. Tìm câu giống nhất trong bảng. Không rõ th
 | `COMMENT-LINK` … `khong trung link nguoi dung da cung cap` | Link trong comment khác link bạn đưa. Link cũ đúng: nhờ AI sửa comment. Bạn đổi link: gửi link mới cho AI lưu bằng `cap-nhat-sp`. |
 | `CAPTION-DAI` … `(phai duoi 110, ...)` | Nhờ AI rút ngắn còn tối đa 109 ký tự, tính cả emoji, khoảng trắng và hashtag. |
 | `CAPTION-TAG` … `(phai dung 5)` | Caption phải có đúng 5 hashtag, không lặp. |
-| `CAPTION-AD` … `thieu hashtag '#ad'`<br>`CAPTION-SP` … `thieu hashtag ten san pham` | Thêm hashtag còn thiếu và bớt một hashtag khác, để vẫn đủ 5. |
+| `COMMENT-AD` … `dat '#ad' ngay o dau comment` | Đặt `#ad` lên ngay đầu dòng comment (VD: `#ad Here it is: (paid link) <link>`). |
 
 ### AI báo không đọc hoặc không ghi được `du-lieu/`
 Thư mục này nằm trong `.gitignore`, và một số cài đặt của Antigravity chặn AI đụng vào file như vậy. Thử lần lượt:
